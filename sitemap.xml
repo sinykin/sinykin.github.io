@@ -24,4 +24,8 @@
     <loc>https://sinykin.github.io/contact.html</loc>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://sinykin.github.io/morrison.html</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>
