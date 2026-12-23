@@ -268,10 +268,49 @@
     .reading p { margin: 0; }
     section p.r-src { font-size: 0.82rem; }
     section p.r-access { font-family: 'Inter', sans-serif; font-size: 0.75rem; color: #a09a8e; }
+    /* ── Presentation sign-up ── */
+    [hidden] { display: none !important; }
+    .su-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; margin: 1.5rem 0; }
+    .su-form label { font-size: 0.82rem; color: var(--accent); }
+    .su-form input {
+      flex: 1 1 12rem;
+      min-width: 0;
+      padding: 0.55rem 0.8rem;
+      font: 400 1rem 'Inter', sans-serif;
+      color: var(--warm-white);
+      background: transparent;
+      border: 1px solid rgba(196, 160, 106, 0.4);
+      border-radius: 2px;
+    }
+    #signup button {
+      padding: 0.55rem 1.1rem;
+      font: 400 0.8rem 'Inter', sans-serif;
+      color: var(--accent);
+      background: transparent;
+      border: 1px solid rgba(196, 160, 106, 0.4);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    #signup button:hover:not(:disabled) { background: var(--accent-soft); color: var(--warm-white); }
+    #signup button:disabled { opacity: 0.5; cursor: default; }
+    #signup :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+    .su-row {
+      display: grid;
+      grid-template-columns: 4rem 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.9rem 0;
+      border-top: 1px solid rgba(196, 160, 106, 0.1);
+    }
+    .su-row p { margin: 0; }
+    section p.su-names { font-size: 0.82rem; color: #a09a8e; overflow-wrap: anywhere; }
+    .su-status { position: sticky; bottom: 0; margin-top: 1rem; padding: 0.6rem 0; background: var(--bg); color: var(--warm-white); }
+    .su-status:empty { padding: 0; }
     @media (max-width: 600px) {
       .facts { grid-template-columns: 1fr; gap: 0; }
       .facts dd { margin-bottom: 0.8rem; }
       .week { grid-template-columns: 3rem 1fr; }
+      .su-row { grid-template-columns: 3rem 1fr auto; gap: 0.7rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -294,6 +333,7 @@
     <nav class="jump" aria-label="On this page">
       <a href="#course">course</a>
       <a href="#schedule">schedule</a>
+      <a href="#signup">presentation sign-up</a>
       <a href="#readings">readings</a>
       <a href="#assignments">assignments</a>
       <a href="#policies">policies</a>
@@ -400,6 +440,26 @@
           <li>Conference paper due</li>
         </ul></div>
       </div>
+    </section>
+
+    <section id="signup">
+      <h2>Presentation Sign-Up</h2>
+      <p>Choose one class to open with a ten-minute presentation (see <a href="#assignments">Discussion opener</a>). Enter the class password to see open slots.</p>
+      <noscript><p>Sign-up needs JavaScript. Please turn it on, or email me your choice.</p></noscript>
+      <form class="su-form" id="suUnlock">
+        <label for="suPassword">Class password</label>
+        <input type="password" id="suPassword" autocomplete="off" required>
+        <button type="submit">Open sign-up</button>
+      </form>
+      <div id="suPanel" hidden>
+        <div class="su-form">
+          <label for="suName">Your full name</label>
+          <input type="text" id="suName" autocomplete="name" maxlength="80">
+        </div>
+        <div id="suSessions"></div>
+        <p>To change or cancel, email me.</p>
+      </div>
+      <p class="su-status" id="suStatus" role="status"></p>
     </section>
 
     <section id="readings">
@@ -552,6 +612,7 @@
       <p>Each week you will submit a 400-word close reading of our current Morrison novel. Your first is due 1/21 and your last 4/15. At the top of each, quote a word or passage from the text that will serve as the basis for your close reading; this does not count toward your 400 words. Each close reading ought to work as a stand-alone document.</p>
       <h3>Discussion opener</h3>
       <p>Each student will choose one week to begin class with a ten-minute presentation on one or more of that day&rsquo;s readings. Your purpose is to stimulate conversation by asking generative questions&mdash;and, notably, <em>not</em> to demonstrate your knowledge or proficiency or skill. <a href="https://avidly.org/wp-content/uploads/2016/09/Some-Notes-On-How-To-Ask-A-Good-Question-About-Theory-That-Will-Provoke-Conversation-And-Further-Discussion-From-Your-Colleagues-2-2.pdf" target="_blank" rel="noopener">Tips on asking a good question (PDF)</a>.</p>
+      <p><a href="#signup">Sign up for a week</a>.</p>
       <h3>Conference</h3>
       <p>We will conclude the semester with a conference on 5/4. Submit a one-paragraph proposal by 4/22 for a ten-minute paper, roughly 1300 written words. Submit the paper on the day of the conference. Do not go over ten minutes. Slides are optional.</p>
       <h3>Formatting</h3>
@@ -592,6 +653,96 @@
       glow.style.left = e.clientX + 'px';
       glow.style.top = e.clientY + 'px';
     });
+
+    /* ── Presentation sign-up ──
+       The password is checked by the Google Apps Script at this address, not here. */
+    (() => {
+      const SIGNUP_URL = 'https://script.google.com/macros/s/AKfycbyYn3Ifw-1koGBZuL5gcOG59cGWuMHOliGlzHTk6OCpgSNp1mVvgnUk3PLOrl14p1oZJg/exec';
+      const $ = id => document.getElementById(id);
+      const status = $('suStatus');
+      let password = '';
+      let busy = false;
+
+      async function call(data) {
+        const res = await fetch(SIGNUP_URL, {
+          method: 'POST',
+          body: JSON.stringify({ password, ...data })
+        });
+        return res.json();
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
+      }
+
+      /* Reuse each class's first schedule entry as its description */
+      function describe(date) {
+        const p = el('p');
+        const week = [...document.querySelectorAll('.week')]
+          .find(w => w.querySelector('.date').textContent.trim() === date);
+        if (week) p.append(...week.querySelector('li').cloneNode(true).childNodes);
+        return p;
+      }
+
+      function render(data) {
+        $('suSessions').replaceChildren(...data.sessions.map(s => {
+          const row = el('div', 'su-row');
+          const open = Math.max(0, data.slots - s.names.length);
+          const info = el('div');
+          const count = open ? open + (open === 1 ? ' slot open' : ' slots open') : 'Full';
+          info.append(describe(s.date), el('p', 'su-names', [...s.names, count].join(' \u00b7 ')));
+          const button = el('button', '', open ? 'Sign up' : 'Full');
+          button.type = 'button';
+          button.disabled = !open;
+          button.setAttribute('aria-label', (open ? 'Sign up for ' : 'Full: ') + s.date);
+          button.addEventListener('click', () => signUp(s.date));
+          row.append(el('p', 'date', s.date), info, button);
+          return row;
+        }));
+      }
+
+      async function send(data, working, done) {
+        if (busy) return;
+        busy = true;
+        status.textContent = working;
+        try {
+          const result = await call(data);
+          if (result.sessions) {
+            render(result);
+            $('suUnlock').hidden = true;
+            $('suPanel').hidden = false;
+          }
+          status.textContent = result.ok ? done : result.error;
+        } catch (err) {
+          status.textContent = 'Could not reach the sign-up sheet. Reload to check whether your sign-up went through, or email me.';
+        }
+        busy = false;
+      }
+
+      function signUp(date) {
+        const name = $('suName').value.trim();
+        if (!name) {
+          status.textContent = 'Enter your full name first.';
+          $('suName').focus();
+          return;
+        }
+        if (busy || !confirm('Sign up ' + name + ' for ' + date + '?')) return;
+        send({ action: 'signup', name, date }, 'Signing you up\u2026', name + ' is signed up for ' + date + '.');
+      }
+
+      $('suUnlock').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!SIGNUP_URL) {
+          status.textContent = 'Sign-up is not open yet.';
+          return;
+        }
+        password = $('suPassword').value;
+        send({ action: 'list' }, 'Checking\u2026', '');
+      });
+    })();
   </script>
 </body>
 </html>
