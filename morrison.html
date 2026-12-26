@@ -282,7 +282,7 @@
       border: 1px solid rgba(196, 160, 106, 0.4);
       border-radius: 2px;
     }
-    #signup button {
+    #signup button, #rdUnlock button {
       padding: 0.55rem 1.1rem;
       font: 400 0.8rem 'Inter', sans-serif;
       color: var(--accent);
@@ -291,9 +291,9 @@
       border-radius: 2px;
       cursor: pointer;
     }
-    #signup button:hover:not(:disabled) { background: var(--accent-soft); color: var(--warm-white); }
-    #signup button:disabled { opacity: 0.5; cursor: default; }
-    #signup :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+    #signup button:hover:not(:disabled), #rdUnlock button:hover:not(:disabled) { background: var(--accent-soft); color: var(--warm-white); }
+    #signup button:disabled, #rdUnlock button:disabled { opacity: 0.5; cursor: default; }
+    #signup :focus-visible, #rdUnlock :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
     .su-row {
       display: grid;
       grid-template-columns: 4rem 1fr auto;
@@ -464,7 +464,14 @@
 
     <section id="readings">
       <h2>Readings</h2>
-      <p>Every assigned reading that is not in one of the required books. Links marked &ldquo;Emory login&rdquo; go through the library: sign in with your Emory account. If a link breaks, email me.</p>
+      <p>Every assigned reading that is not in one of the required books. To open the PDFs, enter the class password, the same one used for presentation sign-up. Links marked &ldquo;Emory login&rdquo; go through the library: sign in with your Emory account. If a link breaks, email me.</p>
+      <noscript><p>The PDFs need JavaScript. Please turn it on, or email me for a copy.</p></noscript>
+      <form class="su-form" id="rdUnlock">
+        <label for="rdPassword">Class password</label>
+        <input type="password" id="rdPassword" autocomplete="off" required>
+        <button type="submit">Unlock PDFs</button>
+      </form>
+      <p class="su-status" id="rdStatus" role="status"></p>
       <h3 class="r-week">1/14</h3>
       <ul class="readings">
         <li class="reading" id="sinykin-winant">
@@ -476,64 +483,64 @@
       <h3 class="r-week">1/21</h3>
       <ul class="readings">
         <li class="reading" id="smith">
-          <p class="r-title">Barbara Smith, <a href="https://proxy.library.emory.edu/login?url=https://doi.org/10.1016/s0148-0685(79)91780-9" target="_blank" rel="noopener">&ldquo;Toward a Black Feminist Criticism&rdquo;</a></p>
+          <p class="r-title">Barbara Smith, <a href="#rdUnlock" data-pdf="smith-toward-a-black-feminist-criticism.pdf">&ldquo;Toward a Black Feminist Criticism&rdquo;</a></p>
           <p class="r-src">1977; reprinted in <em>Women&rsquo;s Studies International Quarterly</em> 2.2 (1979), 183&ndash;194</p>
-          <p class="r-access">Emory login &middot; ScienceDirect</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
         <li class="reading" id="mcdowell">
-          <p class="r-title">Deborah McDowell, <a href="https://proxy.library.emory.edu/login?url=https://www.jstor.org/stable/2904407" target="_blank" rel="noopener">&ldquo;New Directions for Black Feminist Criticism&rdquo;</a></p>
+          <p class="r-title">Deborah McDowell, <a href="#rdUnlock" data-pdf="mcdowell-new-directions.pdf">&ldquo;New Directions for Black Feminist Criticism&rdquo;</a></p>
           <p class="r-src"><em>Black American Literature Forum</em> 14.4 (1980), 153&ndash;159</p>
-          <p class="r-access">Emory login &middot; JSTOR</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
       </ul>
       <h3 class="r-week">1/28</h3>
       <ul class="readings">
         <li class="reading" id="slow-walk">
-          <p class="r-title">Toni Morrison, <a href="https://www.nytimes.com/1976/07/04/archives/the-black-experience-a-slow-walk-of-trees-as-grandmother-would-say.html" target="_blank" rel="noopener">&ldquo;A Slow Walk of Trees (as Grandmother Would Say) Hopeless (as Grandfather Would Say)&rdquo;</a></p>
+          <p class="r-title">Toni Morrison, <a href="#rdUnlock" data-pdf="morrison-slow-walk-of-trees.pdf">&ldquo;A Slow Walk of Trees (as Grandmother Would Say) Hopeless (as Grandfather Would Say)&rdquo;</a></p>
           <p class="r-src"><em>New York Times Magazine</em>, July 4, 1976</p>
-          <p class="r-access">New York Times account may be required</p>
+          <p class="r-access">Class password &middot; PDF scan &middot; also as text at the <a href="https://www.nytimes.com/1976/07/04/archives/the-black-experience-a-slow-walk-of-trees-as-grandmother-would-say.html" target="_blank" rel="noopener">New York Times</a> (account may be required)</p>
         </li>
       </ul>
       <h3 class="r-week">2/4</h3>
       <ul class="readings">
         <li class="reading" id="rootedness">
-          <p class="r-title">Toni Morrison, <a href="https://proxy.library.emory.edu/login?url=https://muse.jhu.edu/pub/190/edited_volume/chapter/1900422" target="_blank" rel="noopener">&ldquo;Rootedness: The Ancestor as Foundation&rdquo;</a></p>
-          <p class="r-src">1984; reprinted in <em>I Am Because We Are: Readings in Africana Philosophy</em> (University of Massachusetts Press, 2016), 395&ndash;401</p>
-          <p class="r-access">Emory login &middot; Project MUSE</p>
+          <p class="r-title">Toni Morrison, <a href="#rdUnlock" data-pdf="morrison-rootedness.pdf">&ldquo;Rootedness: The Ancestor as Foundation&rdquo;</a></p>
+          <p class="r-src">1984; reprinted in <em>Teaching Black: The Craft of Teaching on Black Life and Literature</em> (University of Pittsburgh Press, 2021), 17&ndash;23</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
         <li class="reading" id="willis">
-          <p class="r-title">Susan Willis, <a href="https://proxy.library.emory.edu/login?url=https://www.jstor.org/stable/2904271" target="_blank" rel="noopener">&ldquo;Eruptions of Funk: Historicizing Toni Morrison&rdquo;</a></p>
+          <p class="r-title">Susan Willis, <a href="#rdUnlock" data-pdf="willis-eruptions-of-funk.pdf">&ldquo;Eruptions of Funk: Historicizing Toni Morrison&rdquo;</a></p>
           <p class="r-src"><em>Black American Literature Forum</em> 16.1 (1982), 34&ndash;42</p>
-          <p class="r-access">Emory login &middot; JSTOR</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
       </ul>
       <h3 class="r-week">2/11</h3>
       <ul class="readings">
         <li class="reading" id="awkward">
-          <p class="r-title">Michael Awkward, <a href="https://proxy.library.emory.edu/login?url=https://www.jstor.org/stable/2931332" target="_blank" rel="noopener">&ldquo;&lsquo;Unruly and Let Loose&rsquo;: Myth, Ideology, and Gender in <em>Song of Solomon</em>&rdquo;</a></p>
+          <p class="r-title">Michael Awkward, <a href="#rdUnlock" data-pdf="awkward-unruly-and-let-loose.pdf">&ldquo;&lsquo;Unruly and Let Loose&rsquo;: Myth, Ideology, and Gender in <em>Song of Solomon</em>&rdquo;</a></p>
           <p class="r-src"><em>Callaloo</em> 13.3 (1990), 482&ndash;498</p>
-          <p class="r-access">Emory login &middot; JSTOR</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
       </ul>
       <h3 class="r-week">2/18</h3>
       <ul class="readings">
         <li class="reading" id="site-of-memory">
-          <p class="r-title">Toni Morrison, <a href="https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/f/16818/files/2013/03/Morrison_Site-of-Memory.pdf" target="_blank" rel="noopener">&ldquo;The Site of Memory&rdquo;</a></p>
+          <p class="r-title">Toni Morrison, <a href="#rdUnlock" data-pdf="morrison-site-of-memory.pdf">&ldquo;The Site of Memory&rdquo;</a></p>
           <p class="r-src"><em>Inventing the Truth: The Art and Craft of Memoir</em>, 2nd ed., ed. William Zinsser (Houghton Mifflin, 1995), 83&ndash;102</p>
-          <p class="r-access">No login needed &middot; PDF, UMass Amherst course site</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
         <li class="reading" id="hartman">
-          <p class="r-title">Saidiya Hartman, <a href="https://proxy.library.emory.edu/login?url=https://muse.jhu.edu/article/241115" target="_blank" rel="noopener">&ldquo;Venus in Two Acts&rdquo;</a></p>
+          <p class="r-title">Saidiya Hartman, <a href="#rdUnlock" data-pdf="hartman-venus-in-two-acts.pdf">&ldquo;Venus in Two Acts&rdquo;</a></p>
           <p class="r-src"><em>Small Axe</em> 12.2 (2008), 1&ndash;14</p>
-          <p class="r-access">Emory login &middot; Project MUSE</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
       </ul>
       <h3 class="r-week">2/25</h3>
       <ul class="readings">
         <li class="reading" id="unspeakable">
-          <p class="r-title">Toni Morrison, <a href="https://tannerlectures.org/documents/morrison90/" target="_blank" rel="noopener">&ldquo;Unspeakable Things Unspoken: The Afro-American Presence in American Literature&rdquo;</a></p>
+          <p class="r-title">Toni Morrison, <a href="#rdUnlock" data-pdf="morrison-unspeakable-things-unspoken.pdf">&ldquo;Unspeakable Things Unspoken: The Afro-American Presence in American Literature&rdquo;</a></p>
           <p class="r-src">Tanner Lectures on Human Values, University of Michigan, October 7, 1988. Read Section III only (begins on p. 146 of the PDF).</p>
-          <p class="r-access">No login needed &middot; Tanner Lectures &middot; also as an <a href="https://web.archive.org/web/20201211144040/https://tannerlectures.utah.edu/_documents/a-to-z/m/morrison90.pdf" target="_blank" rel="noopener">archived PDF</a></p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
         <li class="reading" id="henderson">
           <p class="r-title">Mae G. Henderson, <a href="https://proxy.library.emory.edu/login?url=https://academic.oup.com/book/49071/chapter/422036207" target="_blank" rel="noopener">&ldquo;Toni Morrison&rsquo;s <em>Beloved</em>: Re-Membering the Body as Historical Text&rdquo;</a></p>
@@ -544,56 +551,56 @@
       <h3 class="r-week">3/4</h3>
       <ul class="readings">
         <li class="reading" id="crouch">
-          <p class="r-title">Stanley Crouch, <a href="https://classicsbookclub.wordpress.com/wp-content/uploads/2015/09/new-republic-1987-review-of-beloved-stanley-crouch.pdf" target="_blank" rel="noopener">&ldquo;Aunt Medea&rdquo;</a></p>
+          <p class="r-title">Stanley Crouch, <a href="#rdUnlock" data-pdf="crouch-aunt-medea.pdf">&ldquo;Aunt Medea&rdquo;</a></p>
           <p class="r-src"><em>The New Republic</em>, October 19, 1987, 38&ndash;43. This copy is headed &ldquo;Literary Conjure Woman.&rdquo;</p>
-          <p class="r-access">No login needed &middot; PDF transcription</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
         <li class="reading" id="love">
-          <p class="r-title">Heather Love, <a href="https://proxy.library.emory.edu/login?url=https://muse.jhu.edu/article/400855" target="_blank" rel="noopener">&ldquo;Close but not Deep: Literary Ethics and the Descriptive Turn&rdquo;</a></p>
+          <p class="r-title">Heather Love, <a href="#rdUnlock" data-pdf="love-close-but-not-deep.pdf">&ldquo;Close but not Deep: Literary Ethics and the Descriptive Turn&rdquo;</a></p>
           <p class="r-src"><em>New Literary History</em> 41.2 (2010), 371&ndash;391</p>
-          <p class="r-access">Emory login &middot; Project MUSE</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
       </ul>
       <h3 class="r-week">3/25</h3>
       <ul class="readings">
         <li class="reading" id="home">
-          <p class="r-title">Toni Morrison, <a href="https://public.archive.wsu.edu/hughesc/public_html/morrison_home.htm" target="_blank" rel="noopener">&ldquo;Home&rdquo;</a></p>
+          <p class="r-title">Toni Morrison, <a href="#rdUnlock" data-pdf="morrison-home.pdf">&ldquo;Home&rdquo;</a></p>
           <p class="r-src"><em>The House That Race Built</em>, ed. Wahneema Lubiano (Pantheon, 1997)</p>
-          <p class="r-access">No login needed &middot; Web page, Washington State University</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
       </ul>
       <h3 class="r-week">4/1</h3>
       <ul class="readings">
         <li class="reading" id="aubry">
-          <p class="r-title">Timothy Aubry, <a href="https://proxy.library.emory.edu/login?url=https://muse.jhu.edu/article/200932" target="_blank" rel="noopener">&ldquo;Beware the Furrow of the Middlebrow: Searching for <em>Paradise</em> on <em>The Oprah Winfrey Show</em>&rdquo;</a></p>
+          <p class="r-title">Timothy Aubry, <a href="#rdUnlock" data-pdf="aubry-beware-the-furrow.pdf">&ldquo;Beware the Furrow of the Middlebrow: Searching for <em>Paradise</em> on <em>The Oprah Winfrey Show</em>&rdquo;</a></p>
           <p class="r-src"><em>Modern Fiction Studies</em> 52.2 (2006), 350&ndash;373</p>
-          <p class="r-access">Emory login &middot; Project MUSE</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
         <li class="reading" id="kakutani">
-          <p class="r-title">Michiko Kakutani, <a href="https://archive.nytimes.com/www.nytimes.com/books/98/01/04/daily/morrison-book-review-art.html" target="_blank" rel="noopener">&ldquo;&lsquo;Paradise&rsquo;: Worthy Women, Unredeemable Men&rdquo;</a></p>
+          <p class="r-title">Michiko Kakutani, <a href="#rdUnlock" data-pdf="kakutani-paradise.pdf">&ldquo;&lsquo;Paradise&rsquo;: Worthy Women, Unredeemable Men&rdquo;</a></p>
           <p class="r-src"><em>New York Times</em>, January 6, 1998</p>
-          <p class="r-access">No login needed &middot; New York Times archive</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
         <li class="reading" id="jenkins">
-          <p class="r-title">Candice M. Jenkins, <a href="https://proxy.library.emory.edu/login?url=https://muse.jhu.edu/article/200940" target="_blank" rel="noopener">&ldquo;Pure Black: Class, Color, and Intraracial Politics in Toni Morrison&rsquo;s <em>Paradise</em>&rdquo;</a></p>
+          <p class="r-title">Candice M. Jenkins, <a href="#rdUnlock" data-pdf="jenkins-pure-black.pdf">&ldquo;Pure Black: Class, Color, and Intraracial Politics in Toni Morrison&rsquo;s <em>Paradise</em>&rdquo;</a></p>
           <p class="r-src"><em>Modern Fiction Studies</em> 52.2 (2006), 270&ndash;296</p>
-          <p class="r-access">Emory login &middot; Project MUSE</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
       </ul>
       <h3 class="r-week">4/8</h3>
       <ul class="readings">
         <li class="reading" id="recitatif">
-          <p class="r-title">Toni Morrison, <a href="https://bergen.edu/wp-content/uploads/recitatif_by_Morrison.pdf" target="_blank" rel="noopener">&ldquo;Recitatif&rdquo;</a></p>
+          <p class="r-title">Toni Morrison, <a href="#rdUnlock" data-pdf="morrison-recitatif.pdf">&ldquo;Recitatif&rdquo;</a></p>
           <p class="r-src">1983</p>
-          <p class="r-access">No login needed &middot; PDF, Bergen Community College</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
       </ul>
       <h3 class="r-week">4/15</h3>
       <ul class="readings">
         <li class="reading" id="best">
-          <p class="r-title">Stephen Best, <a href="https://proxy.library.emory.edu/login?url=https://doi.org/10.1215/00267929-1631478" target="_blank" rel="noopener">&ldquo;On Failing to Make the Past Present&rdquo;</a></p>
+          <p class="r-title">Stephen Best, <a href="#rdUnlock" data-pdf="best-on-failing.pdf">&ldquo;On Failing to Make the Past Present&rdquo;</a></p>
           <p class="r-src"><em>Modern Language Quarterly</em> 73.3 (2012), 453&ndash;474</p>
-          <p class="r-access">Emory login &middot; Duke University Press</p>
+          <p class="r-access">Class password &middot; PDF</p>
         </li>
       </ul>
       <h3 class="r-week">4/22</h3>
@@ -656,8 +663,8 @@
 
     /* ── Presentation sign-up ──
        The password is checked by the Google Apps Script at this address, not here. */
+    const SIGNUP_URL = 'https://script.google.com/macros/s/AKfycbyYn3Ifw-1koGBZuL5gcOG59cGWuMHOliGlzHTk6OCpgSNp1mVvgnUk3PLOrl14p1oZJg/exec';
     (() => {
-      const SIGNUP_URL = 'https://script.google.com/macros/s/AKfycbyYn3Ifw-1koGBZuL5gcOG59cGWuMHOliGlzHTk6OCpgSNp1mVvgnUk3PLOrl14p1oZJg/exec';
       const $ = id => document.getElementById(id);
       const status = $('suStatus');
       let password = '';
@@ -741,6 +748,86 @@
         }
         password = $('suPassword').value;
         send({ action: 'list' }, 'Checking\u2026', '');
+      });
+    })();
+
+    /* ── Course PDFs ──
+       The files in readings/ are encrypted (AES-GCM: 12-byte nonce, then data).
+       The same Apps Script checks the password and returns the key. */
+    (() => {
+      const $ = id => document.getElementById(id);
+      const status = $('rdStatus');
+      const store = {
+        get() { try { return sessionStorage.getItem('rdKey'); } catch (err) { return null; } },
+        set(v) { try { sessionStorage.setItem('rdKey', v); } catch (err) { /* private mode */ } }
+      };
+      let key = store.get();
+      let wanted = null;   // the reading clicked before unlocking
+
+      function showUnlocked() {
+        $('rdUnlock').hidden = true;
+        status.textContent = 'PDFs unlocked. Choose any reading below.';
+      }
+      if (key) showUnlocked();
+
+      async function decrypt(name) {
+        const res = await fetch('readings/' + name + '.enc');
+        if (!res.ok) throw new Error('missing file');
+        const data = await res.arrayBuffer();
+        const raw = Uint8Array.from(atob(key), c => c.charCodeAt(0));
+        const aes = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+        const pdf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(0, 12) }, aes, data.slice(12));
+        return new File([pdf], name, { type: 'application/pdf' });
+      }
+
+      document.querySelectorAll('a[data-pdf]').forEach(link => {
+        link.addEventListener('click', async e => {
+          e.preventDefault();
+          if (!key) {
+            wanted = link;
+            status.textContent = 'Enter the class password to open the PDFs.';
+            $('rdUnlock').scrollIntoView({ block: 'center' });
+            $('rdPassword').focus({ preventScroll: true });
+            return;
+          }
+          /* Open the tab during the click, or browsers block it as a pop-up */
+          const tab = window.open('', '_blank');
+          if (tab) tab.document.body.textContent = 'Opening\u2026';
+          status.textContent = 'Opening\u2026';
+          try {
+            const url = URL.createObjectURL(await decrypt(link.dataset.pdf));
+            if (tab) tab.location.replace(url); else location.href = url;
+            status.textContent = 'PDFs unlocked. Choose any reading below.';
+          } catch (err) {
+            if (tab) tab.close();
+            status.textContent = 'That PDF did not open. Reload and try again, or email me.';
+          }
+        });
+      });
+
+      $('rdUnlock').addEventListener('submit', async e => {
+        e.preventDefault();
+        const button = $('rdUnlock').querySelector('button');
+        button.disabled = true;
+        status.textContent = 'Checking\u2026';
+        try {
+          const res = await fetch(SIGNUP_URL, {
+            method: 'POST',
+            body: JSON.stringify({ password: $('rdPassword').value, action: 'readings' })
+          });
+          const result = await res.json();
+          if (result.key) {
+            key = result.key;
+            store.set(key);
+            showUnlocked();
+            if (wanted) { wanted.focus(); wanted.scrollIntoView({ block: 'center' }); }
+          } else {
+            status.textContent = result.error || 'The PDFs are not open yet. Please email me.';
+          }
+        } catch (err) {
+          status.textContent = 'Could not check the password. Reload and try again, or email me.';
+        }
+        button.disabled = false;
       });
     })();
   </script>
