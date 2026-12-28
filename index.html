@@ -304,25 +304,11 @@
     </nav>
 
     <div class="epigraph">
-      <p id="epigraph-quote"></p>
+      <p>&ldquo;I wrote poppycock. sometimes cockypap.&rdquo;</p>
     </div>
   </div>
 
   <script>
-    /* ── Random Gravity's Rainbow quote ── */
-    const quotes = [
-      "A screaming comes across the sky.",
-      "It has happened before,\nbut there is nothing to compare it to now.",
-      "If they can get you asking the wrong questions,\nthey don\u2019t have to worry about answers.",
-      "You may never get to touch the Master,\nbut you can tickle his creatures.",
-      "You hide, they seek.",
-      "You will want cause and effect. All right.",
-      "A market needed no longer be run by the Invisible Hand,\nbut now could create itself \u2014\nits own logic, momentum, style, from inside.",
-    ];
-    const q = quotes[Math.floor(Math.random() * quotes.length)];
-    const el = document.getElementById('epigraph-quote');
-    el.innerHTML = '\u201C' + q.replace(/\n/g, '<br>') + '\u201D';
-
     /* ── Letter-by-letter name render ── */
     const nameEl = document.getElementById('name');
     const nameText = 'Dan Sinykin';
